@@ -50,6 +50,7 @@ The `<head>` holds the title, meta description, canonical URL, Open Graph and Tw
 
 - **thirdage.tech** is registered at Porkbun in the `thirdagetech` account, with Porkbun nameservers. The A records point to GitHub Pages (185.199.108–111.153) and `www` is a CNAME to `thirdagetech.github.io`. The domain is verified in the GitHub account's Pages settings, and Enforce HTTPS is on.
 - **Email for thirdage.tech** runs on Microsoft 365. Never delete the MX, SPF/DKIM/DMARC, autodiscover or Microsoft CNAME records. DMARC is currently `p=none`; the plan is to tighten it to `quarantine` and then `reject`, with the owner's OK.
+- **DNSSEC is on** (Porkbun DNSSEC; DS record keyTag 2371, algorithm 13). **Before ever moving thirdage.tech's DNS or nameservers away from Porkbun, turn DNSSEC off first and wait at least a day**, or the website and email can stop working.
 - **A leftover `*` wildcard CNAME** points to `pixie.porkbun.com` (Porkbun parking). It's harmless, and the owner was told he can remove it.
 - **thirdagetechnology.net**, the old domain, is registered at **Cloudflare** with Cloudflare DNS and expires 2027-09-29. It still serves the old Squarespace site, and its email is Google Workspace. The plan is a permanent (301) redirect of the whole domain to `https://thirdage.tech`, set up in Cloudflare. Ask the owner whether that's done yet.
 
