@@ -1,0 +1,58 @@
+# Third Age Technology website: notes for future edits
+
+This repository is the live website at https://thirdage.tech, published by GitHub Pages from the `main` branch, root folder. Anything pushed to `main` is live about a minute later, so check changes before pushing.
+
+The owner is Jordan Dooms, founder of Third Age Technology. He isn't a developer: explain changes in plain language, and show screenshots before publishing anything bigger than a small text fix.
+
+## The business
+
+- **What it does:** in-home technology help for adults 55+ in Richmond, VA: phones, tablets, computers, Wi-Fi, TVs, smart home, scam protection, video calls with family.
+- **Senior living communities:** monthly on-site packages. 16 hours a month for $1,200, 32 hours a month for $2,000 ("save $400 a month"), and larger packages by conversation ("Let's talk").
+- **Phone:** (804) 921-6853 (`tel:8049216853`).
+- **Email:** the address in the contact section of `index.html`. Keep the visible text and the `mailto:` link in sync.
+- **Credentials:** six years in technology, CompTIA A+ and Security+, background checked by Virginia State Police, member of the Richmond Senior Network.
+- **Tagline:** "Technology support at your pace." Footer line: "Keeping seniors connected, confident and safe."
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `index.html` | The whole site: one page with inline styles plus a small `<style>` block for mobile breakpoints. |
+| `images/` | Logo, hero photo (`jordan-helping-seniors-laptop.jpg`), headshot (`jordan-dooms.jpg`), social share image (1200x630), icons. |
+| `favicon.ico` | Browser tab icon, made from the tree mark in the logo. |
+| `CNAME` | Contains `thirdage.tech`. **Don't delete it**, or the custom domain breaks. |
+| `.nojekyll` | Tells GitHub Pages to serve the files as they are. Keep it. |
+| `robots.txt`, `sitemap.xml` | For search engines. Update `<lastmod>` in `sitemap.xml` when content changes; add a `<url>` if a page is added. |
+
+## Design
+
+- **Font:** Atkinson Hyperlegible (Google Fonts), 400 and 700. Chosen for readability by older adults.
+- **Body text size:** 20px on desktop and 18px on phones. Don't shrink it.
+- **Greens:** primary `#2D6A1F`, dark `#1F4D16`, darkest `#163C0F` (footer), light accent text on green `#C9E7B8` / `#E3F1DA`.
+- **Neutrals:** text `#1B1F1D`, muted text `#4A544C` / `#3D4A40`, pale backgrounds `#EFF1E8` / `#F3F5F0`, borders `#E2E6DE`.
+- **Shapes:** buttons are pill-shaped (`border-radius: 999px`); cards use 14–20px rounded corners.
+- **Width and sections:** content is capped at 1200px. Sections in order: header, hero, `#services`, `#how`, `#communities`, `#about`, `#contact`, footer.
+- **Phone layout:** at 700px and below, the header shows only the logo and "Book a visit", grids go to one column and headings shrink. At 380px and below, the logo, button and heading shrink further.
+- **Tap targets:** keep every link and button at least 44px tall.
+
+## Search, sharing and structured data
+
+The `<head>` holds the title, meta description, canonical URL, Open Graph and Twitter tags (used for text-message and social previews), and a schema.org `LocalBusiness` JSON-LD block. Keep the facts in these in sync with the visible page: phone, prices, services, credentials. A known to-do: the title (68 characters) and the meta description (198 characters) are longer than Google shows, so aim for about 60 and about 155.
+
+## Checks before pushing
+
+1. Make sure no file still has unfilled placeholders like `{{...}}`.
+2. Open the page at 320px, 390px and 1440px wide. There should be no sideways scrolling, and all images should load (the headshot uses `loading="lazy"`, so scroll before checking it).
+3. If you change the JSON-LD block, make sure it still parses as JSON.
+4. Write commit messages in plain language, for example "Update community package prices".
+
+## Domain, DNS and email (as set up in December 2026)
+
+- **thirdage.tech** is registered at Porkbun in the `thirdagetech` account, with Porkbun nameservers. The A records point to GitHub Pages (185.199.108–111.153) and `www` is a CNAME to `thirdagetech.github.io`. The domain is verified in the GitHub account's Pages settings, and Enforce HTTPS is on.
+- **Email for thirdage.tech** runs on Microsoft 365. Never delete the MX, SPF/DKIM/DMARC, autodiscover or Microsoft CNAME records. DMARC is currently `p=none`; the plan is to tighten it to `quarantine` and then `reject`, with the owner's OK.
+- **A leftover `*` wildcard CNAME** points to `pixie.porkbun.com` (Porkbun parking). It's harmless, and the owner was told he can remove it.
+- **thirdagetechnology.net**, the old domain, is registered at **Cloudflare** with Cloudflare DNS and expires 2027-09-29. It still serves the old Squarespace site, and its email is Google Workspace. The plan is a permanent (301) redirect of the whole domain to `https://thirdage.tech`, set up in Cloudflare. Ask the owner whether that's done yet.
+
+## History
+
+The site was first designed on a Claude design canvas titled "What residents get" (the "Homepage" artboard). **That canvas is now out of date**: it has a photo placeholder and the old phone header. This repository is the source of truth, so edit here, not the canvas.
