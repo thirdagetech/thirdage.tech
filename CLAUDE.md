@@ -34,6 +34,7 @@ The owner is Jordan Dooms, founder of Third Age Technology. He isn't a developer
 - **Width and sections:** content is capped at 1200px. Sections in order: header, hero, `#services`, `#how`, `#communities`, `#about`, `#contact`, footer.
 - **Phone layout:** at 700px and below, the header shows only the logo and "Book a visit", grids go to one column and headings shrink. At 380px and below, the logo, button and heading shrink further.
 - **Tap targets:** keep every link and button at least 44px tall.
+- **Scroll animations:** a script at the end of `index.html` tags elements with `data-reveal` (`up`, `left`, `right`, `zoom` or `pop`) by CSS selector, and an IntersectionObserver adds `.in` when they come into view. A new section won't animate unless you add a `tag(...)` line for it. If you restructure a section, check its selectors still match. Animations are turned off for visitors with "reduce motion" set, and content is never hidden if the script doesn't run. Keep the motion subtle.
 
 ## Search, sharing and structured data
 
