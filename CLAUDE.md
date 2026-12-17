@@ -11,7 +11,7 @@ The owner is Jordan Dooms, founder of Third Age Technology. He isn't a developer
 - **Phone:** (804) 921-6853 (`tel:8049216853`).
 - **Email:** the address in the contact section of `index.html`. Keep the visible text and the `mailto:` link in sync.
 - **Credentials:** six years in technology, CompTIA A+ and Security+, background checked by Virginia State Police, member of the Richmond Senior Network.
-- **Tagline:** "Technology support at your pace." Footer line: "Keeping seniors connected, confident and safe."
+- **Tagline:** "Technology support at your pace." The footer uses the same line.
 
 ## Files
 
