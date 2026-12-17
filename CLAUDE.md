@@ -7,7 +7,7 @@ The owner is Jordan Dooms, founder of Third Age Technology. He isn't a developer
 ## The business
 
 - **What it does:** in-home technology help for adults 55+ in Richmond, VA: phones, tablets, computers, Wi-Fi, TVs, smart home, scam protection, video calls with family.
-- **Senior living communities:** monthly on-site packages. 16 hours a month for $1,200, 32 hours a month for $2,000 ("save $400 a month"), and larger packages by conversation ("Let's talk").
+- **Senior living communities:** monthly on-site packages. 16 hours a month for $1,000, 32 hours a month for $1,800 ("save $200 a month"), and larger packages by conversation ("Let's talk").
 - **Phone:** (804) 921-6853 (`tel:8049216853`).
 - **Email:** the address in the contact section of `index.html`. Keep the visible text and the `mailto:` link in sync.
 - **Credentials:** six years in technology, CompTIA A+ and Security+, background checked by Virginia State Police, member of the Richmond Senior Network.
