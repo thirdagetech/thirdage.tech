@@ -8,7 +8,7 @@ The owner is Jordan Dooms, founder of Third Age Technology. He isn't a developer
 
 - **What it does:** in-home technology help for adults 55+ in Richmond, VA: phones, tablets, computers, Wi-Fi, TVs, smart home, scam protection, video calls with family.
 - **Individuals and families:** in-home visits, $100 for the first hour (also the visit minimum) and $50 for each additional hour. Shown in the white card on the left of the `#communities` section, which the nav calls "Pricing".
-- **Service area and hours:** Richmond, Midlothian and nearby areas; Monday to Saturday, 8:30 AM to 7 PM (matches the Google Business Profile). Shown under the hero buttons and in the contact section, and in the JSON-LD `areaServed` and `openingHoursSpecification`.
+- **Service area:** the page says "Serving Richmond and surrounding areas" (under the hero buttons and in the contact section). The owner chose not to show days or hours on the page. The JSON-LD still carries the Google Business Profile's areas (Richmond, Midlothian) in `areaServed` and its hours (Monday to Saturday, 8:30 AM to 7 PM) in `openingHoursSpecification`.
 - **Booking:** call, text or email. There is no online booking, and the Google Business Profile has "online appointments" turned off.
 - **Senior living communities:** monthly on-site packages. 16 hours a month for $1,000, 32 hours a month for $1,800 ("save $200 a month"), and larger packages by conversation ("Let's talk").
 - **Phone:** (804) 921-6853 (`tel:8049216853`).
