@@ -7,6 +7,9 @@ The owner is Jordan Dooms, founder of Third Age Technology. He isn't a developer
 ## The business
 
 - **What it does:** in-home technology help for adults 55+ in Richmond, VA: phones, tablets, computers, Wi-Fi, TVs, smart home, scam protection, video calls with family.
+- **Individuals and families:** in-home visits, $100 for the first hour (also the visit minimum) and $50 for each additional hour. Shown in the white card on the left of the `#communities` section, which the nav calls "Pricing".
+- **Service area and hours:** Richmond, Midlothian and nearby areas; Monday to Saturday, 8:30 AM to 7 PM (matches the Google Business Profile). Shown under the hero buttons and in the contact section, and in the JSON-LD `areaServed` and `openingHoursSpecification`.
+- **Booking:** call, text or email. There is no online booking, and the Google Business Profile has "online appointments" turned off.
 - **Senior living communities:** monthly on-site packages. 16 hours a month for $1,000, 32 hours a month for $1,800 ("save $200 a month"), and larger packages by conversation ("Let's talk").
 - **Phone:** (804) 921-6853 (`tel:8049216853`).
 - **Email:** the address in the contact section of `index.html`. Keep the visible text and the `mailto:` link in sync.
@@ -38,7 +41,7 @@ The owner is Jordan Dooms, founder of Third Age Technology. He isn't a developer
 
 ## Search, sharing and structured data
 
-The `<head>` holds the title, meta description, canonical URL, Open Graph and Twitter tags (used for text-message and social previews), and a schema.org `LocalBusiness` JSON-LD block. Keep the facts in these in sync with the visible page: phone, prices, services, credentials. A known to-do: the title (68 characters) and the meta description (198 characters) are longer than Google shows, so aim for about 60 and about 155.
+The `<head>` holds the title, meta description, canonical URL, Open Graph and Twitter tags (used for text-message and social previews), and a schema.org `LocalBusiness` JSON-LD block. Keep the facts in these in sync with the visible page: phone, prices, services, credentials. Keep the title to about 60 characters and the meta description to about 155, or Google cuts them off. `sameAs` links to the Google Business Profile.
 
 ## Checks before pushing
 
@@ -53,7 +56,7 @@ The `<head>` holds the title, meta description, canonical URL, Open Graph and Tw
 - **Email for thirdage.tech** runs on Microsoft 365. Never delete the MX, SPF/DKIM/DMARC, autodiscover or Microsoft CNAME records. DMARC is currently `p=none`; the plan is to tighten it to `quarantine` and then `reject`, with the owner's OK.
 - **DNSSEC is on** (Porkbun DNSSEC; DS record keyTag 2371, algorithm 13). **Before ever moving thirdage.tech's DNS or nameservers away from Porkbun, turn DNSSEC off first and wait at least a day**, or the website and email can stop working.
 - **A leftover `*` wildcard CNAME** points to `pixie.porkbun.com` (Porkbun parking). It's harmless, and the owner was told he can remove it.
-- **thirdagetechnology.net**, the old domain, is registered at **Cloudflare** with Cloudflare DNS and expires 2027-09-29. It still serves the old Squarespace site, and its email is Google Workspace. The plan is a permanent (301) redirect of the whole domain to `https://thirdage.tech`, set up in Cloudflare. Ask the owner whether that's done yet.
+- **thirdagetechnology.net**, the old domain, is registered at **Cloudflare** with Cloudflare DNS and expires 2027-09-29. `www` serves the old site from Cloudflare Pages (`thirdagetechnology.pages.dev`); the bare domain still points at Squarespace, which has no site for it. Its email was Google Workspace and is no longer used; the plan is Cloudflare Email Routing to forward everything to the thirdage.tech address. The Cloudflare account was locked by 2FA in December 2026 (support case 02486494). The plan is a permanent (301) redirect of the whole domain to `https://thirdage.tech`, set up in Cloudflare. Ask the owner whether that's done yet.
 
 ## History
 
