@@ -135,6 +135,22 @@ section{scroll-margin-top:24px}
 .how-line{position:absolute;top:64px;left:12%;right:12%;border-top:3px dashed #B9CFA9;z-index:0}
 .how-card{position:relative;z-index:1}
 @media (max-width:1060px){.how-line{display:none}}
+/* Scam alert bar. Scrolls slowly, pauses on hover, focus or the pause button, and sits still for visitors who ask for reduced motion. */
+.scam-bar{background:#FFF6D6;border-bottom:1px solid #EBCB6B;color:#1B1F1D;font-size:17px;line-height:1.4}
+.scam-bar .wrap{max-width:1200px;margin:0 auto;padding:0 32px;display:flex;align-items:center;gap:14px;min-height:46px}
+.sb-label{flex:none;display:flex;align-items:center;gap:6px;background:#F2B705;color:#1B1F1D;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.sb-viewport{flex:1 1 auto;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
+.sb-track{display:flex;width:max-content;animation:sb-scroll var(--sb-dur,90s) linear infinite}
+.sb-items{display:flex;gap:56px;padding-right:56px;white-space:nowrap}
+.sb-items a{color:#1F4D16;font-weight:700}
+@keyframes sb-scroll{to{transform:translateX(-50%)}}
+.scam-bar:hover .sb-track,.scam-bar:focus-within .sb-track,.scam-bar.paused .sb-track{animation-play-state:paused}
+.sb-pause{flex:none;width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:#1B1F1D;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.sb-pause:hover{background:rgba(0,0,0,.06)}
+.sb-pause:focus-visible{outline:3px solid #2D6A1F;outline-offset:1px}
+.sb-pause .sb-play{display:none}.scam-bar.paused .sb-pause .sb-play{display:block}.scam-bar.paused .sb-pause .sb-bars{display:none}
+@media (prefers-reduced-motion:reduce){.sb-track{animation:none;width:auto}.sb-items{white-space:normal;flex-direction:column;gap:4px;padding:8px 0}.sb-items[aria-hidden]{display:none}.sb-pause{display:none}.sb-viewport{-webkit-mask-image:none;mask-image:none}}
+@media (max-width:700px){.scam-bar{font-size:16px}.sb-label{font-size:13px;padding:4px 10px}.sb-label .sb-word{display:none}.scam-bar .wrap{gap:8px}}
 @media (max-width:700px){
   body{font-size:18px}
   .hero h1{font-size:44px!important}
@@ -173,6 +189,38 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'Intersection
 </script>
 </head>
 <body>
+
+<!-- Scam alert bar. To update it, change the three items inside BOTH copies of .sb-items (the second copy keeps the scroll seamless). -->
+<div class="scam-bar" role="region" aria-label="Scam alert">
+<div class="wrap">
+<strong class="sb-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span class="sb-word">Scam</span> alert</strong>
+<div class="sb-viewport">
+<div class="sb-track">
+<div class="sb-items">
+<span><strong>Grandparent scams are up this holiday season.</strong> A caller says your grandchild is in trouble and needs money fast, sometimes using an AI copy of their voice. Hang up and call your family on a number you know.</span>
+<span><strong>New:</strong> people pretending to be from the FTC are asking for cash mailed in a box. The real FTC never asks for that.</span>
+<span><strong>Remember:</strong> no real business, charity or government office asks for gift cards, crypto or wire transfers. Not sure? <a href="tel:8049216853">Call or text us at (804) 921-6853</a>.</span>
+</div>
+<div class="sb-items" aria-hidden="true">
+<span><strong>Grandparent scams are up this holiday season.</strong> A caller says your grandchild is in trouble and needs money fast, sometimes using an AI copy of their voice. Hang up and call your family on a number you know.</span>
+<span><strong>New:</strong> people pretending to be from the FTC are asking for cash mailed in a box. The real FTC never asks for that.</span>
+<span><strong>Remember:</strong> no real business, charity or government office asks for gift cards, crypto or wire transfers. Not sure? <a href="tel:8049216853" tabindex="-1">Call or text us at (804) 921-6853</a>.</span>
+</div>
+</div>
+</div>
+<button type="button" class="sb-pause" aria-label="Pause scam alert" aria-pressed="false"><svg class="sb-bars" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="sb-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg></button>
+</div>
+</div>
+<script>
+(function(){
+  var bar=document.querySelector('.scam-bar');if(!bar)return;
+  var btn=bar.querySelector('.sb-pause'),items=bar.querySelector('.sb-items'),track=bar.querySelector('.sb-track');
+  // Keep the speed slow and readable (about 45 pixels a second) whatever the text length.
+  function speed(){track.style.setProperty('--sb-dur',Math.max(30,Math.round(items.offsetWidth/45))+'s')}
+  speed();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(speed);
+  btn.addEventListener('click',function(){var p=bar.classList.toggle('paused');btn.setAttribute('aria-pressed',p?'true':'false');btn.setAttribute('aria-label',p?'Play scam alert':'Pause scam alert')});
+})();
+</script>
 
 <header style="border-bottom: 1px solid #E2E6DE; background: #FFFFFF">
 <div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
