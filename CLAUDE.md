@@ -17,6 +17,7 @@ The owner is Jordan Dooms, founder of Third Age Technology. He isn't a developer
 - **Email:** the address in the contact section of `index.html`. Keep the visible text and the `mailto:` link in sync.
 - **Credentials:** six years in technology, CompTIA A+ and Security+, background checked by Virginia State Police, member of the Richmond Senior Network.
 - **Tagline:** "Technology support at your pace." The footer uses the same line.
+- **Facebook:** the footer on both pages links to the business page, https://www.facebook.com/profile.php?id=61596954100371 ("Follow us on Facebook", opens in a new tab). If the page gets a custom username, update the link in both files.
 
 ## Files
 
