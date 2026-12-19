@@ -204,6 +204,14 @@ section{scroll-margin-top:24px}
 .faq-list summary:hover{color:#1F4D16}
 .faq-list details p{margin:0;padding:0 22px 20px;color:#3D4A40}
 @media (max-width:700px){.faq-list summary{font-size:19px;padding:16px 50px 16px 18px}.faq-list details p{padding:0 18px 18px}.fam-list li{padding:16px 18px 16px 54px}.fam-list li::before{left:18px;top:19px}}
+/* Services cards (styled to match How it works). */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.svc-card{position:relative;background:#FFFFFF;border:1px solid #E2E6DE;border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 28px rgba(22,60,15,.07);overflow:hidden}
+.svc-card::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#2D6A1F,#7FB069)}
+.svc-icon{width:56px;height:56px;border-radius:999px;background:#2D6A1F;box-shadow:0 0 0 7px #E3F1DA;display:flex;align-items:center;justify-content:center;margin:4px 0 8px 7px}
+.svc-card h3{margin:0;font-size:24px;line-height:1.2;color:#1F4D16}
+.svc-card p{margin:0;color:#3D4A40}
+@media (max-width:700px){.svc-grid{gap:16px}.svc-card{display:grid;grid-template-columns:auto 1fr;column-gap:18px;row-gap:6px;padding:24px 20px 22px}.svc-icon{grid-row:1 / span 2;width:48px;height:48px;box-shadow:0 0 0 6px #E3F1DA;margin:4px 0 0 6px}.svc-icon svg{width:24px;height:24px}.svc-card h3{font-size:21px;align-self:end}}
 /* Scroll animations. Only active when JavaScript runs and the visitor hasn't asked for reduced motion. */
 html.anim [data-reveal]{opacity:0;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s);will-change:opacity,transform}
 html.anim [data-reveal="up"]{transform:translateY(32px)}
@@ -281,16 +289,17 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'Intersection
 <section id="services" style="background: #FFFFFF">
 <div class="wrap pad" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 48px">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<div style="font-size: 17px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2D6A1F">What we help with</div>
 <h2 style="margin: 0; font-size: 44px; line-height: 1.1">Help with anything technology</h2>
 <p style="margin: 0; font-size: 21px; color: #4A544C">If it plugs in, connects or has a screen, we can help you with it.</p>
 </div>
-<div class="card-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
-<div style="background: #F3F5F0; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 24px; color: #2D6A1F">One-on-one help</h3><p style="margin: 0">Bring any phone, tablet or computer, and get patient help with whatever is confusing.</p></div>
-<div style="background: #F3F5F0; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 24px; color: #2D6A1F">Setup after a move</h3><p style="margin: 0">Wi-Fi, TVs, email, apps and photos, all working again in your new home.</p></div>
-<div style="background: #F3F5F0; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 24px; color: #2D6A1F">Stay close to family</h3><p style="margin: 0">Video calls, photo sharing, email and texting, without the stress.</p></div>
-<div style="background: #F3F5F0; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 24px; color: #2D6A1F">Scam protection</h3><p style="margin: 0">Learn to spot fake calls, texts and emails, and know exactly what to do next.</p></div>
-<div style="background: #F3F5F0; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 24px; color: #2D6A1F">Smart home and TV</h3><p style="margin: 0">Streaming, remotes, smart speakers and doorbells, set up and explained.</p></div>
-<div style="background: #F3F5F0; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 24px; color: #2D6A1F">Plain language, no pressure</h3><p style="margin: 0">Step-by-step guidance at your pace.</p></div>
+<div class="svc-grid card-grid">
+<div class="svc-card"><div class="svc-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div><h3>One-on-one help</h3><p>Bring any phone, tablet or computer, and get patient help with whatever is confusing.</p></div>
+<div class="svc-card"><div class="svc-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></div><h3>Setup after a move</h3><p>Wi-Fi, TVs, email, apps and photos, all working again in your new home.</p></div>
+<div class="svc-card"><div class="svc-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div><h3>Stay close to family</h3><p>Video calls, photo sharing, email and texting, without the stress.</p></div>
+<div class="svc-card"><div class="svc-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Scam protection</h3><p>Learn to spot fake calls, texts and emails, and know exactly what to do next.</p></div>
+<div class="svc-card"><div class="svc-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="M17 2l-5 5-5-5"/></svg></div><h3>Smart home and TV</h3><p>Streaming, remotes, smart speakers and doorbells, set up and explained.</p></div>
+<div class="svc-card"><div class="svc-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg></div><h3>Plain language, no pressure</h3><p>Step-by-step guidance at your pace.</p></div>
 </div>
 </div>
 </section>
@@ -367,9 +376,9 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'Intersection
 </div>
 <ul class="fam-list" style="flex: 1 1 420px; min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px">
 <li><strong>Book for them.</strong> Call, text or email us to set up a visit at your loved one's home.</li>
-<li><strong>Pay your way.</strong> Cash, check or card, whoever is paying.</li>
+<li><strong>Someone you can trust.</strong> Background-checked by the Virginia State Police and CompTIA certified, so you know they're in good hands.</li>
 <li><strong>Join by phone if you like.</strong> You're welcome to be there, or to call in during the visit.</li>
-<li><strong>Help that sticks.</strong> They keep simple written steps, and we're a phone call away for quick questions.</li>
+<li><strong>A recap by email.</strong> After the visit, we send a follow-up email covering what we went over.</li>
 </ul>
 </div>
 </section>
@@ -470,6 +479,7 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'Intersection
   tag($('#scams .wrap > div:first-child > *'),'up',.1);
   // Cards arrive one after another.
   tag($('#services .card-grid > div'),'up',.08);
+  tag($('#services .svc-icon'),'pop',.08,.25);
   tag($('#how .how-card'),'up',.15);
   tag($('#scams .scam-card'),'up',.12);
   tag($('#scams .wrap > div:last-of-type, #scams .wrap > p:last-child'),'up');
