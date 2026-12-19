@@ -212,6 +212,14 @@ section{scroll-margin-top:24px}
 .svc-card h3{margin:0;font-size:24px;line-height:1.2;color:#1F4D16}
 .svc-card p{margin:0;color:#3D4A40}
 @media (max-width:700px){.svc-grid{gap:16px}.svc-card{display:grid;grid-template-columns:auto 1fr;column-gap:18px;row-gap:6px;padding:24px 20px 22px}.svc-icon{grid-row:1 / span 2;width:48px;height:48px;box-shadow:0 0 0 6px #E3F1DA;margin:4px 0 0 6px}.svc-icon svg{width:24px;height:24px}.svc-card h3{font-size:21px;align-self:end}}
+/* Trust strip under the hero. */
+.trust-grid{max-width:1200px;margin:0 auto;padding:40px 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.trust-item{display:flex;gap:14px;align-items:flex-start}
+.trust-icon{flex:0 0 48px;width:48px;height:48px;border-radius:999px;background:#FFFFFF;box-shadow:0 0 0 2px #CFE3C2;display:flex;align-items:center;justify-content:center}
+.trust-item h3{margin:2px 0 4px;font-size:19px;line-height:1.25;color:#1F4D16}
+.trust-item p{margin:0;font-size:17px;line-height:1.45;color:#3D4A40}
+@media (max-width:1060px){.trust-grid{grid-template-columns:repeat(2,1fr);gap:28px 36px}}
+@media (max-width:700px){.trust-grid{grid-template-columns:1fr;gap:22px;padding:32px 20px}.trust-item p{font-size:17px}}
 /* Scroll animations. Only active when JavaScript runs and the visitor hasn't asked for reduced motion. */
 html.anim [data-reveal]{opacity:0;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s);will-change:opacity,transform}
 html.anim [data-reveal="up"]{transform:translateY(32px)}
@@ -245,10 +253,10 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'Intersection
 <img class="logo" src="/images/third-age-technology-logo.png" width="824" height="175" alt="Third Age Technology" style="width: 236px; height: 50px; object-fit: contain; object-position: left center; display: block">
 <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 18px; font-weight: 700">
 <a href="#services" class="navlink" style="color: #1B1F1D; text-decoration: none">Services</a>
-<a href="#scams" class="navlink" style="color: #1B1F1D; text-decoration: none">Scam alerts</a>
 <a href="#how" class="navlink" style="color: #1B1F1D; text-decoration: none">How it works</a>
 <a href="#communities" class="navlink" style="color: #1B1F1D; text-decoration: none">Pricing</a>
 <a href="#about" class="navlink" style="color: #1B1F1D; text-decoration: none">About</a>
+<a href="#scams" class="navlink" style="color: #1B1F1D; text-decoration: none">Scam alerts</a>
 <a href="#faq" class="navlink" style="color: #1B1F1D; text-decoration: none">FAQ</a>
 <a href="#contact" class="nav-book" style="background: #2D6A1F; color: #FFFFFF; text-decoration: none; padding: 12px 22px; border-radius: 999px">Book a visit</a>
 <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mobile-menu"><svg class="mb-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg><svg class="mb-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg><span>Menu</span></button>
@@ -256,11 +264,11 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'Intersection
 </div>
 <div id="mobile-menu" class="mobile-menu" hidden>
 <a href="#services">Services</a>
-<a href="#scams">Scam alerts</a>
 <a href="#how">How it works</a>
 <a href="#communities">Pricing</a>
 <a href="#family">Helping a loved one</a>
 <a href="#about">About</a>
+<a href="#scams">Scam alerts</a>
 <a href="#faq">FAQ</a>
 <a href="#contact" class="mm-book">Book a visit</a>
 <a href="tel:8049216853" class="mm-call">Call or text (804) 921-6853</a>
@@ -286,6 +294,15 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'Intersection
 </div>
 </section>
 
+<section id="trust" aria-label="Why clients trust us" style="background: #F6F8F2; border-bottom: 1px solid #E2E6DE">
+<div class="wrap trust-grid">
+<div class="trust-item"><div class="trust-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2D6A1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><h3>Lifelong Richmond local</h3><p>I've lived in the Richmond area my entire life, and I love serving my community.</p></div></div>
+<div class="trust-item"><div class="trust-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2D6A1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><div><h3>Background checked</h3><p>Checked by the Virginia State Police, so you know who's coming to your door.</p></div></div>
+<div class="trust-item"><div class="trust-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2D6A1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg></div><div><h3>Certified and experienced</h3><p>CompTIA A+ and Security+ certified, with years of experience in tech.</p></div></div>
+<div class="trust-item"><div class="trust-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2D6A1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div><div><h3>Old-school service</h3><p>Patience, a friendly voice on the phone, and customer service the way it used to be.</p></div></div>
+</div>
+</section>
+
 <section id="services" style="background: #FFFFFF">
 <div class="wrap pad" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 48px">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
@@ -294,33 +311,13 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'Intersection
 <p style="margin: 0; font-size: 21px; color: #4A544C">If it plugs in, connects or has a screen, we can help you with it.</p>
 </div>
 <div class="svc-grid card-grid">
-<div class="svc-card"><div class="svc-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div><h3>One-on-one help</h3><p>Bring any phone, tablet or computer, and get patient help with whatever is confusing.</p></div>
+<div class="svc-card"><div class="svc-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div><h3>One-on-one help</h3><p>Patient help with your phone, tablet or computer, right at home, with whatever is confusing you.</p></div>
 <div class="svc-card"><div class="svc-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></div><h3>Setup after a move</h3><p>Wi-Fi, TVs, email, apps and photos, all working again in your new home.</p></div>
 <div class="svc-card"><div class="svc-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div><h3>Stay close to family</h3><p>Video calls, photo sharing, email and texting, without the stress.</p></div>
 <div class="svc-card"><div class="svc-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Scam protection</h3><p>Learn to spot fake calls, texts and emails, and know exactly what to do next.</p></div>
 <div class="svc-card"><div class="svc-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="M17 2l-5 5-5-5"/></svg></div><h3>Smart home and TV</h3><p>Streaming, remotes, smart speakers and doorbells, set up and explained.</p></div>
 <div class="svc-card"><div class="svc-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg></div><h3>Plain language, no pressure</h3><p>Step-by-step guidance at your pace.</p></div>
 </div>
-</div>
-</section>
-
-<section id="scams" style="background: #FFFBEE">
-<div class="wrap pad" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
-<div style="font-size: 17px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8A6500">Updated December 2026</div>
-<h2 style="margin: 0; font-size: 44px; line-height: 1.1">Scam alerts</h2>
-<p style="margin: 0; font-size: 21px; color: #4A544C">The scams going around right now, what they look like, and exactly what to do.</p>
-</div>
-<div class="card-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
-<div class="scam-card"><span class="scam-tag">Holiday warning</span><h3>Fake shipping texts</h3><p>A text says your package couldn't be delivered, or that you owe a small fee, with a link to &ldquo;fix&rdquo; it. It looks like it's from USPS, UPS, FedEx or Amazon, but the link goes to a fake site that steals your card number or personal information.</p><p class="scam-do"><strong>What to do:</strong> don't tap the link. Real USPS tracking texts never include one. Check your order on the store's own website or app instead. Forward the text to 7726 (SPAM), then delete it.</p></div>
-<div class="scam-card"><span class="scam-tag">New this week</span><h3>Fake calls &ldquo;from the FTC&rdquo;</h3><p>Someone claiming to be from the Federal Trade Commission, even its chairman, says your money isn't safe. They tell you to withdraw cash and mail it in a box, or hand it to a courier, to &ldquo;protect&rdquo; it.</p><p class="scam-do"><strong>What to do:</strong> hang up. The real FTC never asks you to withdraw, mail or hand over money.</p></div>
-<div class="scam-card"><span class="scam-tag">Always true</span><h3>The payment red flags</h3><p>No real business, charity or government office will ask you to pay with gift cards, cryptocurrency, a wire transfer or cash picked up by a courier. Pressure to act right now, or to keep it a secret, is another sure sign.</p><p class="scam-do"><strong>What to do:</strong> stop, don't pay, and check with someone you trust first.</p></div>
-</div>
-<div style="background: #FFFFFF; border: 2px solid #2D6A1F; border-radius: 16px; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<p style="margin: 0; flex: 1 1 420px; font-size: 21px"><strong>Got a call, text or email that feels off?</strong> Call or text us before you do anything. We'll help you check it.</p>
-<a href="tel:8049216853" style="background: #2D6A1F; color: #FFFFFF; font-weight: 700; text-decoration: none; padding: 14px 26px; border-radius: 999px; white-space: nowrap">(804) 921-6853</a>
-</div>
-<p style="margin: 0; font-size: 17px; color: #4A544C">Report scams to the FTC at <a href="https://reportfraud.ftc.gov" rel="noopener">ReportFraud.ftc.gov</a>. If you're 60 or older and lost money, the National Elder Fraud Hotline can help: <a href="tel:18333728311">1-833-372-8311</a>.</p>
 </div>
 </section>
 
@@ -411,6 +408,26 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'Intersection
 </div>
 </section>
 
+<section id="scams" style="background: #FFFBEE">
+<div class="wrap pad" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<div style="font-size: 17px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8A6500">Updated December 2026</div>
+<h2 style="margin: 0; font-size: 44px; line-height: 1.1">Scam alerts</h2>
+<p style="margin: 0; font-size: 21px; color: #4A544C">The scams going around right now, what they look like, and exactly what to do.</p>
+</div>
+<div class="card-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
+<div class="scam-card"><span class="scam-tag">Holiday warning</span><h3>Fake shipping texts</h3><p>A text says your package couldn't be delivered, or that you owe a small fee, with a link to &ldquo;fix&rdquo; it. It looks like it's from USPS, UPS, FedEx or Amazon, but the link goes to a fake site that steals your card number or personal information.</p><p class="scam-do"><strong>What to do:</strong> don't tap the link. Real USPS tracking texts never include one. Check your order on the store's own website or app instead. Forward the text to 7726 (SPAM), then delete it.</p></div>
+<div class="scam-card"><span class="scam-tag">New this week</span><h3>Fake calls &ldquo;from the FTC&rdquo;</h3><p>Someone claiming to be from the Federal Trade Commission, even its chairman, says your money isn't safe. They tell you to withdraw cash and mail it in a box, or hand it to a courier, to &ldquo;protect&rdquo; it.</p><p class="scam-do"><strong>What to do:</strong> hang up. The real FTC never asks you to withdraw, mail or hand over money.</p></div>
+<div class="scam-card"><span class="scam-tag">Always true</span><h3>The payment red flags</h3><p>No real business, charity or government office will ask you to pay with gift cards, cryptocurrency, a wire transfer or cash picked up by a courier. Pressure to act right now, or to keep it a secret, is another sure sign.</p><p class="scam-do"><strong>What to do:</strong> stop, don't pay, and check with someone you trust first.</p></div>
+</div>
+<div style="background: #FFFFFF; border: 2px solid #2D6A1F; border-radius: 16px; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<p style="margin: 0; flex: 1 1 420px; font-size: 21px"><strong>Got a call, text or email that feels off?</strong> Call or text us before you do anything. We'll help you check it.</p>
+<a href="tel:8049216853" style="background: #2D6A1F; color: #FFFFFF; font-weight: 700; text-decoration: none; padding: 14px 26px; border-radius: 999px; white-space: nowrap">(804) 921-6853</a>
+</div>
+<p style="margin: 0; font-size: 17px; color: #4A544C">Report scams to the FTC at <a href="https://reportfraud.ftc.gov" rel="noopener">ReportFraud.ftc.gov</a>. If you're 60 or older and lost money, the National Elder Fraud Hotline can help: <a href="tel:18333728311">1-833-372-8311</a>.</p>
+</div>
+</section>
+
 <section id="faq" style="background: #FFFFFF">
 <div class="wrap pad" style="max-width: 900px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 12px">
@@ -474,6 +491,7 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'Intersection
   tag($('.hero .wrap > div:first-child > *'),'up',.12,.05);
   tag($('.hero img'),'zoom');
   // Section headings and intros.
+  tag($('#trust .trust-item'),'up',.08);
   tag($('#services .wrap > div:first-child > *'),'up',.1);
   tag($('#how .wrap > div:first-child > *'),'up',.1);
   tag($('#scams .wrap > div:first-child > *'),'up',.1);
